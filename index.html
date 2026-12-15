@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8fb">
+  <meta name="description" content="A cute personal space for study, habits, wellness and memories.">
+  <title>PartnerSpace | Ride-or-Die Forever</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/partner-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#home">PartnerSpace <span>♡</span></a>
+  <span id="today"></span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h3>OUR LITTLE WORLD ✨</h3>
+    <p class="side-title">Partners in everything!</p>
+    <nav>
+      <button class="nav active" data-page="home">🏠 Home</button>
+      <button class="nav" data-page="tasks">🌷 Daily Tracker</button>
+      <button class="nav" data-page="study">📚 Study Room</button>
+      <button class="nav" data-page="wellness">💧 Wellness</button>
+      <button class="nav" data-page="reports">📊 Progress Reports</button>
+      <button class="nav" data-page="memories">💌 Memories</button>
+      <button class="nav" data-page="settings">⚙️ Settings</button>
+    </nav>
+    <div class="side-note"><h3>💗 Reminder</h3>Small steps every day create beautiful results!</div>
+  </aside>
+
+  <main class="content">
+    <section class="page active" id="home">
+      <p class="eyebrow">A NEW DAY, A NEW CHANCE</p>
+      <h1>Hello, Partner! 🌸</h1>
+      <p class="muted">Make today beautiful, one goal at a time.</p>
+      <div class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">OUR RIDE-OR-DIE JOURNEY</p>
+          <h2>Two partners.<br>One beautiful journey.</h2>
+          <p>Dream big, study hard and celebrate every little win.</p>
+          <button class="primary" onclick="showPage('tasks')">Let's get started →</button>
+        </div>
+        <div class="hero-image"><img src="assets/vh.jpg" alt="My partner and me"><span>♡</span></div>
+      </div>
+      <h2 class="section-title">Today's Overview ✨</h2>
+      <div class="stats">
+        <div class="stat pink"><span>☑️ Tasks completed</span><h2 id="task-count">0 / 0</h2></div>
+        <div class="stat purple"><span>📖 Study time</span><h2 id="study-total">0 min</h2></div>
+        <div class="stat blue"><span>💧 Water glasses</span><h2 id="water-total">0 / 8</h2></div>
+        <div class="stat yellow"><span>⭐ Personal points</span><h2 id="points">0</h2></div>
+      </div>
+      <div class="card"><h2>Your daily progress</h2><div class="progress"><div id="progress-fill"></div></div><p id="progress-text" class="muted">Let's start your journey!</p></div>
+      <div class="card quote"><h2>🌷 A little reminder</h2><p id="quote">Believe in yourself. Your dreams are waiting!</p><button class="secondary" id="new-quote">New motivation ✨</button></div>
+    </section>
+
+    <section class="page" id="tasks">
+      <p class="eyebrow">ONE STEP AT A TIME</p><h1>Daily Tracker 🌷</h1><p class="muted">Add your own habits, edit them and celebrate every little win.</p>
+      <div class="card"><h2>Today's Activities</h2><div id="task-list"></div>
+        <form id="task-form" class="add-form"><input id="task-input" type="text" maxlength="80" placeholder="Add a new activity..." required><button class="primary">+ Add</button></form>
+      </div>
+    </section>
+
+    <section class="page" id="study">
+      <p class="eyebrow">FOCUS AND FLOURISH</p><h1>Partner Study Room 📚</h1><p class="muted">Your partner is cheering for you!</p>
+      <div class="study-card">
+        <div class="study-picture" id="study-picture"><img src="assets/vh.jpg" alt="My partner and me"><div id="study-status">READY TO STUDY? 💗</div></div>
+        <div class="study-controls">
+          <h2 id="study-heading">Let's learn together!</h2><p id="study-message">Choose a subject and start your study session.</p>
+          <label for="subject">Choose your subject</label><select id="subject"><option>Python Coding</option><option>Aptitude</option><option>Reading</option><option>Writing Practice</option><option>College Studies</option></select>
+          <label for="duration">Study duration</label>
+          <select id="duration"><option value="15">15 minutes</option><option value="25">25 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="custom">Custom duration</option></select>
+          <input type="number" id="custom-study" min="1" max="240" placeholder="Custom study minutes" hidden>
+          <div id="timer">30:00</div>
+          <div class="timer-buttons"><button class="primary" id="start">▶ Start Study</button><button class="secondary" id="pause">Ⅱ Pause</button><button class="secondary" id="reset">↻ Reset</button></div>
+          <p id="timer-message">You can do it, partner! ✨</p>
+        </div>
+      </div>
+      <div class="card break-card"><h2>☕ Break Time</h2><p>Stretch, drink water and relax!</p>
+        <label for="break-duration">Break duration</label><select id="break-duration"><option value="5" selected>5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="custom">Custom duration</option></select>
+        <input type="number" id="custom-break" min="1" max="120" placeholder="Custom break minutes" hidden>
+        <h2 id="break-timer">05:00</h2><p id="break-status" class="muted">Your break starts after a study session, or you can start one now.</p>
+        <button class="secondary" id="break-start">Start Break</button><button class="secondary" id="break-pause">Pause Break</button><button class="secondary" id="break-reset">Reset Break</button>
+      </div>
+    </section>
+
+    <section class="page" id="wellness">
+      <p class="eyebrow">TAKE CARE OF YOURSELF</p><h1>Wellness Corner 💧</h1>
+      <div class="card water-card"><div class="water-emoji">💧</div><div><h2>Water Tracker</h2><h2 id="water-count">0 / 8 glasses</h2><div class="progress"><div id="water-fill"></div></div><button class="primary" id="add-water">+ Add a glass</button><button class="secondary" id="remove-water">Undo</button></div></div>
+      <div class="card"><h2>Exercise & Walking 🏃</h2><label for="exercise">Exercise minutes</label><input type="number" id="exercise" min="0" max="1440" placeholder="20"><label for="walking">Walking minutes</label><input type="number" id="walking" min="0" max="1440" placeholder="30"><button class="primary" id="save-fitness">Save Activity</button><p id="fitness-result" class="muted"></p></div>
+      <div class="card"><h2>Daily Routine ⏰</h2><div class="routine-grid">
+        <label>Wake up<input type="time" id="wake"></label><label>Sleep<input type="time" id="sleep"></label><label>Breakfast<input type="time" id="breakfast"></label><label>Lunch<input type="time" id="lunch"></label><label>Dinner<input type="time" id="dinner"></label><label>Exercise<input type="time" id="exercise-time"></label>
+      </div><button class="primary" id="save-routine">Save Routine</button></div>
+      <div class="card"><h2>Music Corner 🎧</h2><p class="muted">Choose a song from your device. The selected file is not uploaded.</p><input type="file" id="music-file" accept="audio/*"><audio id="audio" controls></audio></div>
+    </section>
+
+    <section class="page" id="reports"><p class="eyebrow">YOUR LITTLE WINS ADD UP</p><h1>Progress Reports 📊</h1>
+      <div class="card"><label for="report-period">Report period</label><select id="report-period"><option value="day">Today</option><option value="week" selected>This week</option><option value="month">This month</option></select>
+        <div class="stats report-stats"><div class="stat pink"><span>Habit completion</span><h2 id="report-percent">0%</h2></div><div class="stat purple"><span>Habits completed</span><h2 id="report-habits">0</h2></div><div class="stat blue"><span>Study minutes</span><h2 id="report-study">0</h2></div><div class="stat yellow"><span>Active days</span><h2 id="report-days">0</h2></div></div>
+        <div class="progress"><div id="report-fill"></div></div><p id="report-summary" class="muted"></p><h2 class="section-title">Your current streak 🔥</h2><p id="streak-value" class="streak-value">0 days</p><p class="muted">A streak day means you completed at least one habit that day.</p>
+      </div>
+    </section>
+
+    <section class="page" id="memories"><p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p><h1>Our Memory Book 💌</h1>
+      <div class="card"><h2>Partner Messages 💗</h2><label for="sender">From</label><select id="sender"><option>Me</option><option>My Partner</option></select><textarea id="message-input" placeholder="Write a sweet message..."></textarea><button class="primary" id="send-message">Save Message 💌</button><div id="messages"></div></div>
+      <div class="card"><h2>Memory Journal 📔</h2><textarea id="journal-input" placeholder="Today I felt happy because..."></textarea><button class="primary" id="save-journal">Save Memory</button><div id="journals"></div></div>
+    </section>
+
+    <section class="page" id="settings"><p class="eyebrow">MAKE THIS SPACE YOURS</p><h1>Personal Settings ⚙️</h1>
+      <div class="card"><h2>Daily water goal 💧</h2><label for="water-goal">Glasses per day</label><input type="number" id="water-goal" min="1" max="30"><label for="water-interval">Water reminder interval (minutes)</label><input type="number" id="water-interval" min="15" max="360"><button class="primary" id="save-water-settings">Save Water Settings</button></div>
+      <div class="card"><h2>Notifications 🔔</h2><p class="muted">Allow notifications for reminders while this website is open. Browser and phone settings control whether they appear.</p><button class="secondary" id="enable-notifications">Enable browser notifications</button><p id="notification-status" class="muted"></p></div>
+      <div class="card"><h2>Personal data on this phone 🔒</h2><p class="muted">Your tasks, routines, settings, study totals and memories are saved in this browser's localStorage. They are not synced to your friend's phone.</p><button class="secondary" id="export-data">Export my personal backup</button><label class="file-label" for="import-data">Restore a backup file</label><input type="file" id="import-data" accept="application/json"><p class="muted">Keep backup files private. Importing a backup replaces the saved PartnerSpace data in this browser.</p></div>
+    </section>
+    <footer>Made with love by two partners · Ride-or-Die Forever ♡</footer>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
